@@ -25,7 +25,8 @@ tag @a remove player.lobbyminigame_join
 tag @a remove lobby.falling
 tag @a[team=team.spectator] add spectator.check
 
-team join team.lobby @a
+# No se si es asi la negación
+team join team.lobby @a[team=!team.spectator]
 
 tp @a @e[type=marker,tag=marker.lobby_spawn,limit=1]
 

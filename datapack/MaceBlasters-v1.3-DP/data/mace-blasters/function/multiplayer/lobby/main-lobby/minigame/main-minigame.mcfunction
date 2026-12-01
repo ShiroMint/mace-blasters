@@ -15,14 +15,14 @@ clear @a[x=0,tag=lobbyminigame.fix_windcharges] minecraft:wind_charge
 item replace entity @a[x=0,tag=lobbyminigame.fix_windcharges] weapon.offhand with wind_charge 64
 tag @a[x=0,tag=lobbyminigame.fix_windcharges] remove lobbyminigame.fix_windcharges
 
-# TP blue portal
+# TP portal one side
 tag @a[x=4,y=216,z=12,dx=3,dy=1,dz=0] add player.lobbyminigame_join
 tag @a[x=9,y=216,z=17,dx=0,dy=1,dz=-3] add player.lobbyminigame_join
 tag @a[x=8,y=216,z=16,dx=0,dy=1,dz=-1] add player.lobbyminigame_join
 tag @a[x=5,y=216,z=13,dx=1,dy=1,dz=0] add player.lobbyminigame_join
 tag @a[x=8,y=216,z=13,dx=-1,dy=1,dz=1] add player.lobbyminigame_join
 
-# TP orange portal
+# TP portal other side
 tag @a[x=-9,y=216,z=17,dx=0,dy=1,dz=-3] add player.lobbyminigame_join
 tag @a[x=-4,y=216,z=12,dx=-3,dy=1,dz=0] add player.lobbyminigame_join
 tag @a[x=-8,y=216,z=13,dx=1,dy=1,dz=1] add player.lobbyminigame_join
