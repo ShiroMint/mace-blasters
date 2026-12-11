@@ -29,24 +29,24 @@ scoreboard players reset @a[x=0,scores={minigame.death_count=1..}] minigame.deat
 
 # Aquí se gestionan los triggers, tanto para salir del modo espectador cuando pulsas [SI] como el de forzar terminar partida o forzar empezarla. // Here triggers are managed, both to exit spectator mode when you press [YES] and to force end game or force start game.
 execute as @a[scores={trigger.exit_lava_spectatormode=1..}] run tag @s add spectator.exit_lava
-tellraw @s[scores={trigger.exit_lava_spectatormode=1..}] {"fallback":"void_space","translate":"void_space"}
+tellraw @s[scores={trigger.exit_lava_spectatormode=1..}] {"fallback":"warning.resourcepack_not_found","translate":"void_space"}
 scoreboard players set @a[scores={trigger.exit_lava_spectatormode=1..}] trigger.exit_lava_spectatormode 0
 
 execute as @a[scores={trigger.exit_slime_spectatormode=1..}] run tag @s add spectator.exit_slime
-tellraw @s[scores={trigger.exit_slime_spectatormode=1..}] {"fallback":"void_space","translate":"void_space"}
+tellraw @s[scores={trigger.exit_slime_spectatormode=1..}] {"fallback":"warning.resourcepack_not_found","translate":"void_space"}
 scoreboard players set @a[scores={trigger.exit_slime_spectatormode=1..}] trigger.exit_slime_spectatormode 0
 
 execute as @a[scores={trigger.exit_minigame=1..}] run tag @s add spectator.exit_general
-tellraw @s[scores={trigger.exit_minigame=1..}] {"fallback":"void_space","translate":"void_space"}
+tellraw @s[scores={trigger.exit_minigame=1..}] {"fallback":"warning.resourcepack_not_found","translate":"void_space"}
 scoreboard players set @a[scores={trigger.exit_minigame=1..}] trigger.exit_minigame 0
 
 execute as @a[scores={trigger.force.start_minigame=1..}] run schedule function mace-blasters:multiplayer/core/start_game/start_game 1t append
-tellraw @s[scores={trigger.force.start_minigame=1..}] {"fallback":"void_space","translate":"void_space"}
+tellraw @s[scores={trigger.force.start_minigame=1..}] {"fallback":"warning.resourcepack_not_found","translate":"void_space"}
 scoreboard players set @a[scores={trigger.force.start_minigame=1..}] trigger.force.start_minigame 0
 
 ## EN LA LINEA DE ABAJO ES LA FUNCTION: mace-blasters:debugging
 execute as @a[scores={trigger.force.end_minigame=1..}] run function mace-blasters:debugging
-tellraw @s[scores={trigger.force.end_minigame=1..}] {"fallback":"void_space","translate":"void_space"}
+tellraw @s[scores={trigger.force.end_minigame=1..}] {"fallback":"warning.resourcepack_not_found","translate":"void_space"}
 scoreboard players set @a[scores={trigger.force.end_minigame=1..}] trigger.force.end_minigame 0
 #
 
@@ -61,8 +61,8 @@ execute as @a run scoreboard players set @s golems_hit 0
 execute if score in_game mace_blasters matches 1 as @a[x=0,team=team.sky] at @a[x=1008,y=-13,z=972,dx=44,dy=60,dz=57] run function mace-blasters:multiplayer/core/security_checks/check_items
 execute if score in_game mace_blasters matches 1 as @a[x=0,team=team.spark] at @a[x=1008,y=-13,z=972,dx=44,dy=60,dz=57] run function mace-blasters:multiplayer/core/security_checks/check_items
 ## TODO: Cambiar sky/spa.must_attack por otro string apto para traducciones.
-execute if score in_game mace_blasters matches 1 as @a[x=0,team=team.spark] at @a[x=1008,y=-13,z=972,dx=44,dy=60,dz=57] run title @a[team=team.spark] actionbar [{"translate":"spa.must_attack"}]
-execute if score in_game mace_blasters matches 1 as @a[x=0,team=team.sky] at @a[x=1008,y=-13,z=972,dx=44,dy=60,dz=57] run title @a[team=team.sky] actionbar [{"translate":"sky.must_attack"}]
+execute if score in_game mace_blasters matches 1 as @a[x=0,team=team.spark] at @a[x=1008,y=-13,z=972,dx=44,dy=60,dz=57] run title @a[team=team.spark] actionbar [{"translate":"spa.must_attack","fallback":"warning.resourcepack_not_found"}]
+execute if score in_game mace_blasters matches 1 as @a[x=0,team=team.sky] at @a[x=1008,y=-13,z=972,dx=44,dy=60,dz=57] run title @a[team=team.sky] actionbar [{"translate":"sky.must_attack","fallback":"warning.resourcepack_not_found"}]
 #
 
 # Evita que los jugadores se queden sin wind charges. // Prevents players from running out of wind charges.
